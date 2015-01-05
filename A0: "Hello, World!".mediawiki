@@ -32,10 +32,12 @@ Deviations from this format will be penalized. You should receive a "moderation 
 '''Objective:''' Understand how to compute the position of the end-effector given joint angles (kinematics) and how to compute joint angles in order to position the end-effector at a desired location (inverse kinematics). Build and use a 3D model of the arm to aid with debugging. Gain familiarity with modular software development and LCM.
 
 '''Template code''':
+
  cd ~/eecs467/src/                   
  git pull [class-remote-name]    # Replace [class-remote-name] with origin, olson, admin, etc. (whatever you named the class repo remote)
  make clean all
- 
+
+
 In this lab, communication with the arm will occur via Lightweight Communications and Marshalling ([https://code.google.com/p/lcm/ LCM]), a useful tool for interprocess communication. LCM allows you to send messages of predefined types to other processes using a publish/subscribe model. For example, in this project, an arm driver program will generate status messages on a channel called "ARM_STATUS" that will tell you the current state of the servos in the arm, including position, load, error state, etc. Likewise, you will publish commands to a different channel called "ARM_COMMAND" to order the arm to new positions. We've supplied some code to get your started, but follow the link above for more detailed documentation.
 
 Likewise, in this lab, we will be working with matrices a lot. There is a simple matrix library which can be found in common/matd.[h/c]. You might find this useful.
@@ -53,11 +55,13 @@ Beginning with the template above (see rexarm_example.c), create a 3D kinematic 
 '''Communicating with the Robot Arm''': To communicate with the arm, first plug in the appropriate wires (power, servo signal cables, USB to USB port on your computer). Now, type in
  ls /dev/ttyUSB*
 The arm shows up as /dev/ttyUSB0 or /dev/ttyUSB1. To communicate and listen for commands over LCM, we need to have the arm_driver module running in the background (run this in a separate shell). 
+ 
  cd ~/eecs467/bin
  ./rexarm_driver -d /dev/ttyUSB0        # Or /dev/ttyUSB1, if appropriate
  
 
 You can now subscribe to the arm status messages over LCM (see rexarm_example.c::status_handler() for an example). You can publish your own messages over LCM to set new servo target angles. Here's a code snippet to do that, which can also be seen in rexarm_example.c:command_loop().
+ 
  dynamixel_command_list_t cmds;
  cmds.len = NUM_SERVOS;
  cmds.commands = malloc(sizeof(dynamixel_command_t)*NUM_SERVOS);
